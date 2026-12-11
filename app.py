@@ -8,7 +8,7 @@ import streamlit.components.v1 as components
 st.set_page_config(page_title="ClearDoc AI", page_icon="📄", layout="wide")
 
 LANGUAGES = ["English", "Tamil", "Malayalam", "Hindi", "Kannada", "Telugu", "Spanish", "French"]
-MODEL = "gemini-2.5-flash"
+MODEL = "gemini-3.5-flash-lite"
 API_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 
 st.markdown("""

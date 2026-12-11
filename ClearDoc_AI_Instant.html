@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClearDoc AI — Understand before you sign</title>
+<style>
+:root{--navy:#10234d;--blue:#2864df;--ink:#18243a;--muted:#64748b;--line:#e5eaf2;--bg:#f5f7fc;--white:#fff;--green:#0d8a62;--red:#b54747}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(120deg,#0d1c40,#1b3d7d);color:white;padding:30px 18px 35px}
+.wrap{max-width:900px;margin:auto}.brand{font-size:12px;letter-spacing:2px;color:#b8c9ef;font-weight:800}.hero{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:8px 0}.sub{color:#d9e4fa;max-width:650px}
+main{max-width:900px;margin:-16px auto 40px;padding:0 14px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 5px 20px #15284a0a}
+h2{font-size:19px;margin:0 0 12px;color:var(--navy)}h3{font-size:16px;margin:18px 0 8px}
+label{font-weight:650;display:block;margin:10px 0 5px}input,select,textarea{font:inherit;width:100%;border:1px solid #d7deea;border-radius:11px;padding:11px;background:#fff;color:var(--ink)}
+input[type=file]{padding:10px;background:#f9fbff}button{font:inherit;font-weight:700;border:0;border-radius:11px;padding:11px 16px;background:var(--blue);color:#fff;cursor:pointer}
+button.secondary{background:#edf2fb;color:var(--navy)}button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.note{font-size:13px;color:var(--muted)}.status{padding:11px 13px;border-radius:10px;background:#eff5ff;color:#244b93;margin-top:12px;white-space:pre-wrap}
+.result{border-top:1px solid var(--line);margin-top:20px;padding-top:15px}.fact,.warning,.task,.qa{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0;background:#fff}
+.evidence{font-size:13px;color:#64748b;margin-top:7px}.pill{display:inline-block;border-radius:20px;background:#edf3ff;color:#2453aa;padding:3px 9px;font-size:12px;font-weight:700}
+.warning{border-left:4px solid #d99b32}.high{border-left-color:#d34d4d}.check{display:flex;gap:10px;align-items:flex-start;margin:9px 0}.check input{width:auto;margin-top:5px}
+.hidden{display:none}.spinner{display:inline-block;width:15px;height:15px;border:2px solid #d9e3f7;border-top-color:#2864df;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}@keyframes spin{to{transform:rotate(360deg)}}
+footer{text-align:center;color:#718096;font-size:12px;padding:22px}
+@media(max-width:600px){.row{grid-template-columns:1fr}.card{padding:16px}header{padding-top:24px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand">DOCUMENT CLARITY · MULTILINGUAL AI</div><div class="hero">ClearDoc AI</div><div class="sub">Understand important documents before you act. Get a plain-language summary, clear evidence and safer next steps.</div></div></header>
+<main>
+<section class="card">
+<h2>01 · Set up your AI</h2>
+<div class="row"><div><label for="key">Gemini API key</label><input id="key" type="password" placeholder="Paste your Gemini API key"></div><div><label for="lang">Summary language</label><select id="lang"><option>English</option><option>Tamil</option><option>Malayalam</option><option>Hindi</option><option>Kannada</option><option>Telugu</option><option>Spanish</option><option>French</option></select></div></div>
+<label class="check"><input type="checkbox" id="simple"> <span>Simple Mode — use very short sentences and easy words</span></label>
+<p class="note">Your API key stays in this browser page and is not saved by this app. For personal testing only; do not publish this HTML with your key. Gemini API use may be subject to quotas or charges.</p>
+</section>
+<section class="card">
+<h2>02 · Upload a document (at least 2 pages)</h2>
+<label for="docs">Choose a multi-page PDF or multiple page photos</label><input id="docs" type="file" accept=".pdf,image/png,image/jpeg,image/webp" multiple>
+<p class="note">Supported: PDF, PNG, JPG, WEBP. Use clear scans. Select one PDF with two or more pages, or at least two photos.</p>
+<div id="fileinfo" class="note">No files selected.</div>
+<div class="actions"><button id="analyse">✨ Analyse document</button><button class="secondary" id="clear">Clear</button></div>
+<div id="status" class="status hidden" role="status"></div>
+</section>
+<section id="output" class="card hidden">
+<h2>03 · Your document, explained</h2><div id="report"></div>
+<div class="actions"><button class="secondary" id="speak">🔊 Read summary aloud</button><button class="secondary" id="stop">Stop</button><button class="secondary" id="ics">📅 Download calendar deadlines</button></div>
+</section>
+<section id="qa" class="card hidden">
+<h2>04 · Ask this document</h2><p class="note">Answers must come only from your uploaded document. Each answer includes a supporting quotation.</p>
+<label for="question">Your question</label><input id="question" placeholder="Example: When is the payment due?">
+<div class="actions"><button id="ask">Ask ClearDoc</button></div><div id="answers"></div>
+</section>
+<section id="compare" class="card hidden">
+<h2>05 · Compare two versions</h2><label for="second">Upload the newer or older version</label><input id="second" type="file" accept=".pdf,image/png,image/jpeg,image/webp" multiple>
+<div class="actions"><button id="compareBtn">Compare versions</button></div><div id="comparison"></div>
+</section>
+<section class="card"><h2>Responsible use</h2><p class="note">ClearDoc AI explains document text; it is not a lawyer, doctor, accountant or government authority. AI can make mistakes. Verify all dates, amounts and quotations in the original document. For important decisions, disputes, or legal, medical or financial risks, consult a qualified professional.</p></section>
+</main><footer>ClearDoc AI · Hackathon prototype</footer>
+<script>
+const $=id=>document.getElementById(id);
+let docs=[],report=null,history=[];
+function showStatus(msg,error=false){$('status').classList.remove('hidden');$('status').textContent=msg;$('status').style.background=error?'#fff0f0':'#eff5ff';$('status').style.color=error?'#9c3030':'#244b93'}
+function setBusy(btn,busy,label){btn.disabled=busy;btn.innerHTML=busy?'<span class="spinner"></span> Working…':label}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function mime(f){return f.type|| (f.name.toLowerCase().endsWith('.pdf')?'application/pdf':'image/jpeg')}
+function readPart(f){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve({inline_data:{mime_type:mime(f),data:String(r.result).split(',')[1]}});r.onerror=reject;r.readAsDataURL(f)})}
+async function countPages(files){let n=0;for(const f of files){if(mime(f)==='application/pdf'){try{const b=await f.arrayBuffer();const t=new TextDecoder('latin1').decode(b);const hits=t.match(/\/Type\s*\/Page\b/g);n+=hits?hits.length:2}catch{n+=2}}else n++}return n}
+async function callGemini(parts,prompt){
+ const key=$('key').value.trim();if(!key)throw Error('Paste your Gemini API key first.');
+ const url='https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key='+encodeURIComponent(key);
+ const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts:[...parts,{text:prompt}]}],generationConfig:{temperature:.15,responseMimeType:'application/json'}})});
+ const data=await res.json();if(!res.ok)throw Error(data.error?.message||'Gemini API request failed.');
+ const raw=data.candidates?.[0]?.content?.parts?.[0]?.text;if(!raw)throw Error('No response from Gemini.');return JSON.parse(raw);
+}
+function basePrompt(){return `You are ClearDoc AI. Analyse ONLY the attached document. Output in ${$('lang').value}. ${$('simple').checked?'Use very short sentences and common words. Explain technical terms.':'Use clear, plain language.'}
+Never invent facts, dates, amounts, clauses, obligations or consequences. If absent or unreadable, say "Not stated in the document". Distinguish explicit text from interpretation. Every key fact and warning must include a short exact quote from the document. Never fabricate quotes. No legal, medical or financial advice. If unreadable, say so and return empty arrays.
+Return ONLY JSON: {"document_type":"string","summary":"string","key_facts":[{"label":"string","value":"string","evidence":"exact quote or Not available"}],"deadlines":[{"date":"YYYY-MM-DD or Not stated","task":"string","evidence":"exact quote"}],"obligations":[{"who":"string","must_do":"string","consequence":"string","evidence":"exact quote"}],"checklist":["action item"],"warnings":[{"term":"string","why_it_matters":"string","evidence":"exact quote","severity":"Low, Medium, or High"}],"important_questions":["string"],"professional_help":"string","disclaimer":"This is an explanation, not legal, medical or financial advice."}`;}
+function evidence(q){return `<div class="evidence">Document evidence: “${esc(q||'Not available')}”</div>`}
+function renderReport(r){
+ let h=`<span class="pill">${esc(r.document_type||'Document')}</span><h3>Plain-language summary</h3><p>${esc(r.summary||'Not stated in the document.')}</p>`;
+ h+='<h3>Key facts</h3>'+(r.key_facts||[]).map(x=>`<div class="fact"><b>${esc(x.label)}</b><div>${esc(x.value)}</div>${evidence(x.evidence)}</div>`).join('')||'<p class="note">No key facts extracted.</p>';
+ h+='<h3>Dates and deadlines</h3>'+((r.deadlines||[]).map(x=>`<div class="fact"><b>${esc(x.date)}</b> — ${esc(x.task)}${evidence(x.evidence)}</div>`).join('')||'<p class="note">No deadline identified.</p>');
+ h+='<h3>Who must do what?</h3>'+(r.obligations||[]).map(x=>`<div class="fact"><b>${esc(x.who)}</b><div>Must do: ${esc(x.must_do)}</div><div>Consequence stated: ${esc(x.consequence)}</div>${evidence(x.evidence)}</div>`).join('');
+ h+='<h3>Your next-step checklist</h3>'+(r.checklist||[]).map((x,i)=>`<label class="check"><input type="checkbox" id="task${i}"><span>${esc(x)}</span></label>`).join('');
+ h+='<h3>⚠️ Unusual or risky terms</h3>'+((r.warnings||[]).map(x=>`<div class="warning ${x.severity==='High'?'high':''}"><b>${esc(x.term)} · ${esc(x.severity)}</b><div>${esc(x.why_it_matters)}</div>${evidence(x.evidence)}</div>`).join('')||'<p class="note">No unusual term identified. This does not guarantee the document has no risk.</p>');
+ h+='<h3>Questions to clarify</h3>'+((r.important_questions||[]).map(x=>`<p>• ${esc(x)}</p>`).join('')||'<p class="note">None identified.</p>');
+ h+=`<p class="note">${esc(r.professional_help||'Ask a qualified professional when important decisions or risks are involved.')}</p><p class="note">${esc(r.disclaimer||'This is not professional advice.')}</p>`;
+ $('report').innerHTML=h;$('output').classList.remove('hidden');$('qa').classList.remove('hidden');$('compare').classList.remove('hidden');
+}
+$('docs').addEventListener('change',async e=>{docs=[...e.target.files];const n=await countPages(docs);$('fileinfo').textContent=`${docs.length} file(s) · approximately ${n} page(s) selected`;});
+$('clear').onclick=()=>{docs=[];report=null;history=[];$('docs').value='';$('fileinfo').textContent='No files selected.';['output','qa','compare','status'].forEach(x=>$(x).classList.add('hidden'));$('answers').innerHTML='';};
+$('analyse').onclick=async()=>{if(!docs.length)return showStatus('Select a document first.',true);const n=await countPages(docs);if(n<2)return showStatus('Please upload at least two pages.',true);setBusy($('analyse'),true,'✨ Analyse document');try{showStatus('Reading your document…');const parts=await Promise.all(docs.map(readPart));report=await callGemini(parts,basePrompt());renderReport(report);showStatus('Analysis complete. Check all quotations and dates against the original.');$('answers').innerHTML='';history=[];}catch(e){showStatus(e.message,true)}finally{setBusy($('analyse'),false,'✨ Analyse document')}};
+$('speak').onclick=()=>{if(!report)return; if(!('speechSynthesis'in window))return alert('Speech is not supported in this browser.');speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(report.summary||''));};
+$('stop').onclick=()=>speechSynthesis.cancel();
+$('ask').onclick=async()=>{const q=$('question').value.trim();if(!q||!docs.length)return;setBusy($('ask'),true,'Ask ClearDoc');try{const parts=await Promise.all(docs.map(readPart));const a=await callGemini(parts,`Answer the user's question using ONLY this document. Respond in ${$('lang').value}. If absent, say not stated. No guessing or professional advice. Return JSON {"answer":"plain language answer","evidence":"exact short quote or Not stated in the document"}. Question: ${q}`);const box=document.createElement('div');box.className='qa';box.innerHTML=`<b>${esc(q)}</b><p>${esc(a.answer)}</p>${evidence(a.evidence)}`;$('answers').prepend(box);$('question').value='';}catch(e){showStatus(e.message,true)}finally{setBusy($('ask'),false,'Ask ClearDoc')}};
+$('compareBtn').onclick=async()=>{const second=[...$('second').files];if(!second.length||!docs.length)return;setBusy($('compareBtn'),true,'Compare versions');try{const parts=[...await Promise.all(docs.map(readPart)),...await Promise.all(second.map(readPart))];const c=await callGemini(parts,`Compare the first attached file(s) as version 1 with the last attached file(s) as version 2. Output in ${$('lang').value}. Only report changes supported by both versions. Return JSON {"overall":"overview","added":["..."],"removed":["..."],"changed":["..."],"needs_attention":["..."],"note":"Comparison is not professional advice."}`);$('comparison').innerHTML=`<h3>Changes found</h3><p>${esc(c.overall)}</p>`+['added','removed','changed','needs_attention'].map(k=>`<h3>${k.replace('_',' ')}</h3>${(c[k]||[]).map(x=>`<p>• ${esc(x)}</p>`).join('')||'<p class="note">No items identified.</p>'}`).join('')+`<p class="note">${esc(c.note)}</p>`;}catch(e){showStatus(e.message,true)}finally{setBusy($('compareBtn'),false,'Compare versions')}};
+$('ics').onclick=()=>{if(!report)return;let events=[];(report.deadlines||[]).forEach(d=>{if(/^\d{4}-\d{2}-\d{2}$/.test(d.date||'')){events.push('BEGIN:VEVENT','UID:'+crypto.randomUUID()+'@cleardoc.ai','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'').replace('Z','Z'),'DTSTART;VALUE=DATE:'+d.date.replace(/-/g,''),'SUMMARY:'+(d.task||'Document deadline').replace(/[,;\\]/g,' '),'END:VEVENT')}});if(!events.length)return alert('No clear calendar dates found.');const blob=new Blob(['BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ClearDoc AI//EN\r\n'+events.join('\r\n')+'\r\nEND:VCALENDAR'],{type:'text/calendar'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cleardoc-deadlines.ics';a.click();URL.revokeObjectURL(a.href)};
+</script></body></html>

@@ -40,7 +40,7 @@ The product should be tested with one clearly defined local reader group and one
 
 ## Technology
 - Front end: standalone HTML, CSS and JavaScript.
-- AI: Google Gemini API (`gemini-2.5-flash`).
+- AI: Google Gemini API (`gemini-3.5-flash-lite`).
 - Browser capabilities: FileReader, Fetch API, Web Speech API and downloadable `.ics`.
 - No VS Code or local server is required to test the standalone HTML file. It must be opened in a modern browser with internet access.
 
