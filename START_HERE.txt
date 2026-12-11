@@ -1,0 +1,16 @@
+CLEARDoC AI — START HERE
+
+1) Extract this ZIP.
+2) Open the extracted folder in VS Code.
+3) Open Terminal.
+4) Run:
+   python -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+   streamlit run app.py
+5) Paste your Gemini API key into the left Settings panel.
+
+For macOS/Linux activation use:
+source .venv/bin/activate
+
+Read README.md for full setup, privacy notes and demo checklist.
